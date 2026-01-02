@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Hello Worrld</title>
+</head>
+<body>
+	<h1 th:utext=" ' Hello : ' + ${name}"></h1>
+	<h2 th:text=" 'Your : ' + ${age} "></h2>
+	
+	<h3 th:if="${age >= 18}">Eligible for voting</h3>
+	<h3 th:unless="${age >= 18}">Not Eligible for Voting</h3>
+	
+	<h1>Ages : </h1>
+	<ul>
+		<li th:each="age : ${ages}" th:text="${age}"></li>
+	</ul>
+	<div th:with=" sum=${10+10}" th:text="'Total price = '+ ${sum}"></div>
+</body>
+</html>
